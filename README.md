@@ -10,3 +10,4 @@ IDEA of Area for ChatBox
 - Cybersecurity
 - IT Support
 - Travel
+- Agriculture
