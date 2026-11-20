@@ -1,13 +1,5 @@
 # Problem Statement
 
-## Who is affected?
-[Users, stakeholders, or businesses]
+Despite the availability of plant-care information online, beginners and plant owners may still experience difficulties understanding how to properly maintain their plants. Different plants require different growing conditions, including suitable sunlight exposure, watering frequency, soil types, humidity, temperature and nutrients. A lack of knowledge about these requirements may lead to incorrect plant-care practices, such as overwatering or underwatering, which can affect plant growth and development.
 
-## What exactly is going wrong?
-[The friction, error, or inefficiency]
-
-## Why does it matter?
-[The impact or cost of the problem]
-
-## Problem statement (3 to 5 sentences)
-[Combine your three answers above into one short paragraph.]
+Furthermore, finding reliable and relevant plant-care information can be time-consuming because users may need to refer to multiple websites or sources. General plant-care information may also fail to address the specific conditions of individual plants. Therefore, a Plant Growth and Care Chatbot is proposed to provide accessible plant-care information, answer common questions and offer basic recommendations based on users' plant-growing conditions.
