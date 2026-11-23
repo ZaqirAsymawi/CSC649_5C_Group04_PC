@@ -10,6 +10,7 @@ def test_days_left_counts_days_until_due():
     due = date(2026, 10, 22)
     # Act
     result = days_left(due, today)
+    result1 = (today, due)
     # Assert
     assert result == 3
 
