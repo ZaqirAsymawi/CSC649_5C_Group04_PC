@@ -1,0 +1,31 @@
+id,category,question,sample_answer
+1,Soil & Crop Basics,How do I test my soil pH at home?,Use a home soil test kit or pH meter with a distilled water soil slurry. Most crops prefer a pH between 6.0 and 7.0.
+2,Soil & Crop Basics,What is the difference between annual and perennial crops?,Annual crops complete their life cycle in one growing season and must be replanted yearly, while perennial crops live for multiple years and regrow each season.
+3,Soil & Crop Basics,How can I improve heavy clay soil?,Mix in plenty of organic matter like compost or aged manure and avoid working the soil when it is wet to prevent compaction.
+4,Soil & Crop Basics,What are cover crops and why should I plant them?,Cover crops such as clover or winter rye protect bare soil from erosion, suppress weeds, and add organic matter or nitrogen.
+5,Soil & Crop Basics,What does NPK mean on fertilizer labels?,NPK stands for Nitrogen (N) for leafy growth, Phosphorus (P) for roots and blooms, and Potassium (K) for overall plant vigor and stress resistance.
+6,Irrigation & Water,How much water do most vegetable crops need per week?,Most vegetables need about 1 to 1.5 inches of water per week from rain or irrigation, adjusted for heat and soil type.
+7,Irrigation & Water,When is the best time of day to water crops?,Early morning is best because lower temperatures reduce evaporation and foliage dries quickly, lowering fungal disease risk.
+8,Irrigation & Water,What are the benefits of drip irrigation over sprinklers?,Drip irrigation delivers water directly to the root zone, saving water and keeping leaves dry to reduce foliar diseases.
+9,Irrigation & Water,How can I tell if my plants are overwatered or underwatered?,Wilting with soggy soil or yellowing lower leaves often indicates overwatering, while dry soil and crispy leaf edges point to underwatering.
+10,Irrigation & Water,What is rainwater harvesting for small farms?,Rainwater harvesting collects roof or catchment runoff in tanks or ponds to provide supplemental irrigation during dry spells.
+11,Planting & Propagation,What is crop rotation and why is it important?,Crop rotation means changing plant families in a spot each season to reduce soil nutrient depletion and break pest and disease cycles.
+12,Planting & Propagation,How deep should I plant seeds?,A general rule is to plant seeds about two to three times as deep as their diameter, though tiny seeds may only need light pressing onto the surface.
+13,Planting & Propagation,What is the difference between heirloom and hybrid seeds?,Heirloom seeds are open-pollinated varieties passed down traditionally that breed true to type, while hybrids are bred by crossing specific parent lines for traits like yield or disease resistance.
+14,Planting & Propagation,When should I transplant seedlings outdoors?,Transplant after the danger of frost has passed for warm-season crops and after hardening them off gradually to outdoor sun and wind.
+15,Planting & Propagation,How do I harden off seedlings before planting outside?,Gradually expose indoor seedlings to outdoor sunlight, wind, and temperatures over 7 to 10 days before planting them permanently.
+16,Pests & Diseases,How can I manage aphids organically?,Spray aphids off with a strong jet of water, apply insecticidal soap or neem oil, and encourage beneficial insects like ladybugs and lacewings.
+17,Pests & Diseases,What causes powdery mildew and how can I prevent it?,Powdery mildew is a fungal disease favored by crowding, poor airflow, and humid conditions; space plants well and prune for airflow.
+18,Pests & Diseases,What is integrated pest management (IPM)?,IPM combines cultural practices, biological controls, resistant varieties, and targeted treatments to keep pests below damaging levels while minimizing harm.
+19,Pests & Diseases,How do I identify fungal leaf spots versus nutrient deficiency?,Fungal spots often have distinct borders, concentric rings, or dark centers, whereas nutrient deficiencies usually show uniform yellowing or color shifts across leaves.
+20,Pests & Diseases,How can I prevent weeds in row crops naturally?,Use mulch, stale seedbeds, timely shallow cultivation, and dense cover crops or canopy cover to shade out weeds.
+21,Harvest & Post-Harvest,How do I know when tomatoes are ready to harvest?,Harvest when they reach full color for their variety and yield slightly to gentle pressure, or at the breaker stage if ripening indoors.
+22,Harvest & Post-Harvest,How should I cure onions and garlic after harvest?,Cure them in a warm, dry, shaded, well-ventilated area for 2 to 4 weeks until outer skins are papery and necks are tight.
+23,Harvest & Post-Harvest,What is the best way to store root crops like carrots and potatoes?,Store them in a cool, dark, humid space (around 32-40 F for carrots, slightly warmer for potatoes) and keep potatoes away from light to prevent greening.
+24,Harvest & Post-Harvest,Why does pre-cooling produce matter after harvest?,Rapidly removing field heat slows respiration, moisture loss, and spoilage, extending shelf life and quality.
+25,Farm Operations & Tech,What is precision agriculture?,Precision agriculture uses sensors, GPS, drones, and data analytics to apply water, fertilizer, and treatments site-specifically where needed.
+26,Farm Operations & Tech,How can weather data help me plan farm tasks?,Forecasts for rain, wind, frost, and temperature guide planting windows, irrigation schedules, and safe spraying times.
+27,Farm Operations & Tech,What records should a small farm keep each season?,Track planting dates, varieties, inputs applied, weather events, pest observations, harvest yields, and sales or costs.
+28,Farm Operations & Tech,How do soil moisture sensors help with irrigation?,They measure water levels at root depth so you irrigate based on actual plant need rather than guesswork.
+29,Farm Operations & Tech,What are common biosecurity practices on a farm?,Clean and disinfect boots, tools, and equipment between plots or farms, restrict visitor access, and quarantine new plants or livestock.
+30,Farm Operations & Tech,How do I choose which crops to grow for my local market?,Research local demand, seasonal gaps, climate suitability, crop profit margins, and your labor and storage capacity.
