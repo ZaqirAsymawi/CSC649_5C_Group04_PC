@@ -11,7 +11,7 @@ An AI assistant that answers practical plant care questions, from covering water
  
 ## Domain and dataset
 Domain = Agriculture (plant care guide)  
-Number of Q&A pairs = __ pairs  
+Number of Q&A pairs = 110 pairs  
 Data source  
 1. https://github.com/biologiste95/plant-dataset/tree/plantDataSet
 2. https://www.kaggle.com/datasets/aribashafaqat/plants-growth-and-care-recommendations
