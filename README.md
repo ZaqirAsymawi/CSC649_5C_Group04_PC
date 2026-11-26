@@ -1,19 +1,39 @@
-# CSC649_Grouping_BIZ
-## Do chatbox 
-- Area : Agriculture
-- Title: Plantation Care Guide
+# PlantCare
+An AI assistant that answers practical plant care questions, from covering watering, sunlight, soil, pests, and troubleshooting for home gardeners and beginner plant owners.
+ 
+## Team
+| Name | GitHub username | Role |
+|------|-----------------|------|
+|Burhanudin Bin Saini|burhan-saini|project leader|
+|Ahmad Irfan Bin Amir Affendy|Ashwalt-nanon|Domain specialist|
+|Muhammad Zaqir Asymawi Bin Shamsul|ZaqirAsymawi|Frontend Developer|
+|Gerald Boon Jun Hong|Hmokhmok|Model Integrator|
+ 
+## Domain and dataset
+Domain = Agriculture (plant care guide)  
+Number of Q&A pairs = __ pairs  
+Data source  
+1. https://github.com/biologiste95/plant-dataset/tree/plantDataSet
+2. https://www.kaggle.com/datasets/aribashafaqat/plants-growth-and-care-recommendations
 
-## Objectives:
-- To identify the essential factors affecting plant growth and care, including sunlight, watering, soil types, humidity, temperature and fertilizer.  
-- To develop a Plant Growth and Care Chatbot that provides information and answers users' questions regarding plant growth and maintenance.  
-- To implement a recommendation feature that provides basic plant-care suggestions based on users' provided plant-growing conditions.  
-- To evaluate the chatbot's response accuracy, relevance and functionality through testing using predefined questions and scenarios.  
+ 
+## Architecture
+Dataset -> model/API -> retrieval -> user interface
+ 
+## Model
+[Which model or API, why, and the main parameters]  
+AI Model = qwen3:4b-instruct 
+Embedding model = nomic-embed-text  
+Reason = Chosen AI model can follow instruction accurately and use low resource  
 
-## Project Scopes:
-- Chatbot Interaction  
-- Plant Care Knowledge Base    
-- Plant Care Information   
-- Plant Care Recommendations  
-- Question Matching  
-- History Chat  
-- Fast Answer  
+## How to run
+[Install packages, set up .env, start the app]
+ 
+## Demo
+[Link to the video, and screenshots]
+ 
+## Limitations
+[What the chatbot cannot do, and where it makes mistakes]
+ 
+## GenAI use
+[Which tools you used, and for what]
