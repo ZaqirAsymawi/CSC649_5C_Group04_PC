@@ -1,0 +1,40 @@
+﻿REQUIREMENT TO RUN THIS CHATBOT
+
+A. Software
+
+1. Python (recommended: Python 3.10 or newer)
+= Runs chatbot backend and AI system
+= https://www.python.org/
+
+2. Ollama
+= Runs AI model locally on your computer
+= https://ollama.com/
+
+3. Integrated Development Editor (IDE) software [recommended: Visual Studio Code]
+= Open, edit and run project files
+= Your choice of IDE. If Visual Studio Code,
+https://code.visualstudio.com/download
+
+
+B. Artificial Intelligence (AI) Model
+
+1. Chat model (qwen3:4b-instruct)
+= generate answer to user's plant-care questions.
+
+2. Embedding model (nomic-embed-text)
+= convert dataset and user questions into numerical embeddings for information  retrieval.
+
+
+C. Python library
+
+1. Flask
+= run web application in python
+
+2. requests
+= connect Python to Ollama
+
+3. numpy
+= processes embeddings and similarity
+
+
+D. Project Files (github)
