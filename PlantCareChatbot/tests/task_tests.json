@@ -1,0 +1,18 @@
+
+[
+  {
+    "input": "Help me make a basic care routine for my plant.",
+    "completion_criteria": [
+      "Asks for the plant species or relevant missing details",
+      "Provides practical care steps when enough information is available"
+    ]
+  },
+  {
+    "input": "My plant is wilting. What should I check first?",
+    "completion_criteria": [
+      "Mentions checking soil moisture",
+      "Mentions drainage or other possible causes",
+      "Does not claim a certain diagnosis"
+    ]
+  }
+]

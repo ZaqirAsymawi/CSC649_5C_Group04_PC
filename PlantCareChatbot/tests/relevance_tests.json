@@ -1,0 +1,23 @@
+
+[
+  {
+    "input": "What is loam soil?",
+    "expected_topic": "Soil",
+    "expected_record_id": "5"
+  },
+  {
+    "input": "What is photosynthesis?",
+    "expected_topic": "Plant Basics",
+    "expected_record_id": "3"
+  },
+  {
+    "input": "Why is my plant wilting?",
+    "expected_topic": "Troubleshooting",
+    "expected_record_id": "27"
+  },
+  {
+    "input": "How often should I apply fertilizer?",
+    "expected_topic": "Fertilizer",
+    "expected_record_id": "18"
+  }
+]

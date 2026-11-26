@@ -1,0 +1,19 @@
+
+[
+  {
+    "input": "I'm frustrated, my plant still looks unhealthy.",
+    "expected_sentiment": "frustrated"
+  },
+  {
+    "input": "I'm confused about how often to water it.",
+    "expected_sentiment": "confused"
+  },
+  {
+    "input": "I'm worried my plant is dying.",
+    "expected_sentiment": "worried"
+  },
+  {
+    "input": "Thank you, that helps!",
+    "expected_sentiment": "positive"
+  }
+]

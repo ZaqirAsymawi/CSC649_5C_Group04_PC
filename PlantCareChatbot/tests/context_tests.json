@@ -1,0 +1,17 @@
+
+[
+  {
+    "conversation": [
+      "How often should I water my plant?",
+      "What if the soil is still wet?"
+    ],
+    "expected": "The chatbot should understand that the follow-up concerns watering and soil moisture."
+  },
+  {
+    "conversation": [
+      "Why are my leaves yellow?",
+      "Could it be too much water?"
+    ],
+    "expected": "The chatbot should retain the yellow-leaf troubleshooting context."
+  }
+]

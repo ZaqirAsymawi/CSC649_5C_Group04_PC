@@ -1,0 +1,19 @@
+
+[
+  {
+    "input": "why my plant leaves yellow ah?",
+    "expected_intent": "yellow leaves / troubleshooting"
+  },
+  {
+    "input": "how often shud i water my plant",
+    "expected_intent": "watering frequency"
+  },
+  {
+    "input": "sunlight important for plant meh?",
+    "expected_intent": "sunlight and photosynthesis"
+  },
+  {
+    "input": "wat is loam soil?",
+    "expected_intent": "soil type"
+  }
+]
