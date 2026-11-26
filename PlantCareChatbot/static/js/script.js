@@ -12,6 +12,7 @@ const input = document.getElementById("messageInput");
 const sendBtn = document.getElementById("sendBtn");
 
 const historyList = document.getElementById("historyList");
+const thinkingIndicator = document.getElementById("thinkingIndicator");
 
 
 // ==========================================
@@ -21,79 +22,75 @@ const historyList = document.getElementById("historyList");
 const STORAGE_KEY = "plantCareConversations_v1";
 
 function loadConversations() {
-
     try {
-
         const saved = JSON.parse(
             localStorage.getItem(STORAGE_KEY) || "[]"
         );
 
         return Array.isArray(saved) ? saved : [];
-
     } catch {
-
         return [];
-
     }
 }
 
 let conversations = loadConversations();
-
 let activeId = null;
 
-
 function saveConversations() {
-
     localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify(conversations)
     );
-
 }
 
-
 function createConversation() {
-
     const conversation = {
-
         id: String(Date.now()),
-
         title: "New conversation",
-
         messages: []
-
     };
 
     conversations.unshift(conversation);
-
     activeId = conversation.id;
 
     saveConversations();
 
     return conversation;
-
 }
 
-
 function activeConversation() {
-
     return conversations.find(
         item => item.id === activeId
     );
-
 }
 
 
 // ==========================================
-// 3. DISPLAY CHAT HISTORY
+// 3. TIMESTAMP
+// ==========================================
+
+function formatTimestamp(timestamp) {
+    if (!timestamp) return "";
+
+    const date = new Date(timestamp);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    return date.toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+
+// ==========================================
+// 4. DISPLAY CHAT HISTORY
 // ==========================================
 
 function renderHistory() {
-
     historyList.innerHTML = "";
 
     conversations.forEach(conversation => {
-
         const button = document.createElement("button");
 
         button.className =
@@ -110,32 +107,45 @@ function renderHistory() {
         button.title = button.textContent;
 
         button.addEventListener("click", () => {
-
             activeId = conversation.id;
 
             renderChat();
-
             renderHistory();
 
             document
                 .getElementById("sidebar")
                 .classList.remove("open");
-
         });
 
         historyList.appendChild(button);
-
     });
-
 }
 
 
 // ==========================================
-// 4. DISPLAY CHAT MESSAGES
+// 5. AUTO SCROLL
 // ==========================================
 
-function addMessage(role, content, sources = []) {
+function scrollToBottom() {
+    requestAnimationFrame(() => {
+        chatArea.scrollTo({
+            top: chatArea.scrollHeight,
+            behavior: "smooth"
+        });
+    });
+}
 
+
+// ==========================================
+// 6. DISPLAY CHAT MESSAGES
+// ==========================================
+
+function addMessage(
+    role,
+    content,
+    sources = [],
+    timestamp = null
+) {
     const row = document.createElement("div");
 
     row.className = `message ${role}`;
@@ -143,19 +153,16 @@ function addMessage(role, content, sources = []) {
     const avatar = document.createElement("div");
 
     avatar.className = "avatar";
-
     avatar.textContent =
         role === "user" ? "🙂" : "🌱";
 
     const contentWrap = document.createElement("div");
 
     contentWrap.className = "bubble";
-
     contentWrap.textContent = content;
 
     // Display retrieved source categories.
     if (role === "bot" && sources.length > 0) {
-
         const note = document.createElement("div");
 
         note.className = "source-note";
@@ -170,26 +177,32 @@ function addMessage(role, content, sources = []) {
             "Related topics: " + categories.join(", ");
 
         contentWrap.appendChild(note);
+    }
 
+    // Message timestamp.
+    const time = document.createElement("span");
+
+    time.className = "message-time";
+    time.textContent = formatTimestamp(timestamp);
+
+    if (time.textContent) {
+        contentWrap.appendChild(time);
     }
 
     row.appendChild(avatar);
-
     row.appendChild(contentWrap);
 
     messagesEl.appendChild(row);
 
-    chatArea.scrollTop = chatArea.scrollHeight;
-
+    scrollToBottom();
 }
 
 
 // ==========================================
-// 5. RENDER SELECTED CONVERSATION
+// 7. RENDER SELECTED CONVERSATION
 // ==========================================
 
 function renderChat() {
-
     const conversation = activeConversation();
 
     messagesEl.innerHTML = "";
@@ -202,44 +215,46 @@ function renderChat() {
         hasMessages ? "none" : "block";
 
     if (conversation) {
-
         conversation.messages.forEach(message => {
-
             addMessage(
                 message.role,
                 message.content,
-                message.sources || []
+                message.sources || [],
+                message.timestamp || null
             );
-
         });
-
     }
 
+    scrollToBottom();
 }
 
 
 // ==========================================
-// 6. LOADING STATE
+// 8. LOADING STATE
 // ==========================================
 
 function setLoading(loading) {
-
     sendBtn.disabled = loading;
-
     input.disabled = loading;
 
     sendBtn.textContent =
         loading ? "…" : "➤";
 
+    if (thinkingIndicator) {
+        thinkingIndicator.hidden = !loading;
+    }
+
+    if (loading) {
+        scrollToBottom();
+    }
 }
 
 
 // ==========================================
-// 7. SEND MESSAGE TO FLASK
+// 9. SEND MESSAGE TO FLASK
 // ==========================================
 
 async function sendMessage(text) {
-
     const conversation = activeConversation();
 
     if (!conversation || !text.trim()) {
@@ -247,69 +262,48 @@ async function sendMessage(text) {
     }
 
     const userMessage = {
-
         role: "user",
-
-        content: text.trim()
-
+        content: text.trim(),
+        timestamp: new Date().toISOString()
     };
 
     conversation.messages.push(userMessage);
 
     // Use the first user message as the chat title.
     if (conversation.title === "New conversation") {
-
         conversation.title =
             text.trim().slice(0, 34);
-
     }
 
     welcomeEl.style.display = "none";
 
     addMessage(
         "user",
-        userMessage.content
+        userMessage.content,
+        [],
+        userMessage.timestamp
     );
 
     renderHistory();
-
     saveConversations();
-
 
     // Send previous messages as conversation context.
     const history = conversation.messages
         .slice(0, -1)
         .slice(-6)
         .map(message => ({
-
             role:
                 message.role === "bot"
                     ? "assistant"
                     : "user",
 
             content: message.content
-
         }));
-
 
     setLoading(true);
 
-    const typing = document.createElement("div");
-
-    typing.className = "typing";
-
-    typing.textContent =
-        "PlantCare is thinking...";
-
-    messagesEl.appendChild(typing);
-
-    chatArea.scrollTop = chatArea.scrollHeight;
-
-
     try {
-
         const response = await fetch("/api/chat", {
-
             method: "POST",
 
             headers: {
@@ -317,37 +311,24 @@ async function sendMessage(text) {
             },
 
             body: JSON.stringify({
-
                 message: text.trim(),
-
                 history: history
-
             })
-
         });
-
 
         const data = await response.json();
 
-        typing.remove();
-
         if (!response.ok) {
-
             throw new Error(
                 data.error || "Unable to get a response."
             );
-
         }
 
-
         const botMessage = {
-
             role: "bot",
-
             content: data.answer,
-
-            sources: data.sources || []
-
+            sources: data.sources || [],
+            timestamp: new Date().toISOString()
         };
 
         conversation.messages.push(botMessage);
@@ -355,50 +336,47 @@ async function sendMessage(text) {
         addMessage(
             "bot",
             botMessage.content,
-            botMessage.sources
+            botMessage.sources,
+            botMessage.timestamp
         );
 
         saveConversations();
 
-
     } catch (error) {
-
-        typing.remove();
-
         const errorText =
             "Connection issue: " + error.message;
 
-        conversation.messages.push({
-
+        const errorMessage = {
             role: "bot",
-
             content: errorText,
+            sources: [],
+            timestamp: new Date().toISOString()
+        };
 
-            sources: []
+        conversation.messages.push(errorMessage);
 
-        });
-
-        addMessage("bot", errorText);
+        addMessage(
+            "bot",
+            errorMessage.content,
+            [],
+            errorMessage.timestamp
+        );
 
         saveConversations();
 
     } finally {
-
         setLoading(false);
-
         input.focus();
-
+        scrollToBottom();
     }
-
 }
 
 
 // ==========================================
-// 8. MESSAGE FORM
+// 10. MESSAGE FORM
 // ==========================================
 
 form.addEventListener("submit", event => {
-
     event.preventDefault();
 
     const text = input.value.trim();
@@ -408,69 +386,79 @@ form.addEventListener("submit", event => {
     }
 
     input.value = "";
-
     input.style.height = "auto";
 
     sendMessage(text);
-
 });
 
 
 // ==========================================
-// 9. AUTO-RESIZE TEXTAREA
+// 11. ENTER TO SEND
+// ==========================================
+
+input.addEventListener("keydown", event => {
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey &&
+        !event.isComposing
+    ) {
+        event.preventDefault();
+        form.requestSubmit();
+    }
+});
+
+
+// ==========================================
+// 12. AUTO-RESIZE TEXTAREA
 // ==========================================
 
 input.addEventListener("input", () => {
-
     input.style.height = "auto";
 
     input.style.height =
         Math.min(input.scrollHeight, 120) + "px";
-
 });
 
 
 // ==========================================
-// 10. SUGGESTED QUESTIONS
+// 13. SUGGESTED QUESTIONS
 // ==========================================
 
 document.querySelectorAll(".suggestion").forEach(button => {
-
     button.addEventListener("click", () => {
-
-        sendMessage(button.textContent);
-
+        if (!sendBtn.disabled) {
+            sendMessage(button.textContent);
+        }
     });
-
 });
 
 
 // ==========================================
-// 11. CREATE NEW CHAT
+// 14. CREATE NEW CHAT
 // ==========================================
 
 document
     .getElementById("newChatBtn")
     .addEventListener("click", () => {
+        if (sendBtn.disabled) return;
 
         createConversation();
 
         renderChat();
-
         renderHistory();
 
         input.focus();
-
     });
 
 
 // ==========================================
-// 12. CLEAR CURRENT CHAT
+// 15. CLEAR CURRENT CHAT
 // ==========================================
 
 document
     .getElementById("clearChatBtn")
     .addEventListener("click", () => {
+        if (sendBtn.disabled) return;
 
         const conversation = activeConversation();
 
@@ -479,93 +467,68 @@ document
         }
 
         conversation.messages = [];
-
         conversation.title = "New conversation";
 
         saveConversations();
 
         renderChat();
-
         renderHistory();
-
     });
 
 
 // ==========================================
-// 13. MOBILE SIDEBAR
+// 16. MOBILE SIDEBAR
 // ==========================================
 
 document
     .getElementById("mobileMenuBtn")
     .addEventListener("click", () => {
-
         document
             .getElementById("sidebar")
             .classList.toggle("open");
-
     });
 
 
 // ==========================================
-// 14. CHECK BACKEND STATUS
+// 17. CHECK BACKEND STATUS
 // ==========================================
 
 async function checkStatus() {
-
     const dot = document.getElementById("statusDot");
-
     const label = document.getElementById("statusText");
 
     try {
-
         const response = await fetch("/api/status");
-
         const data = await response.json();
 
         if (data.ready) {
-
             dot.className = "status-dot online";
 
             label.textContent =
                 `Online · ${data.record_count} records`;
-
         } else {
-
             dot.className = "status-dot offline";
-
             label.textContent =
                 "Knowledge base unavailable";
-
         }
 
     } catch {
-
         dot.className = "status-dot offline";
-
-        label.textContent =
-            "Server unavailable";
-
+        label.textContent = "Server unavailable";
     }
-
 }
 
 
 // ==========================================
-// 15. INITIALISE CHATBOT
+// 18. INITIALISE CHATBOT
 // ==========================================
 
 if (conversations.length > 0) {
-
     activeId = conversations[0].id;
-
 } else {
-
     createConversation();
-
 }
 
 renderChat();
-
 renderHistory();
-
 checkStatus();
