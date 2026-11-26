@@ -73,15 +73,13 @@
                 ☰
             </button>
 
-            <div>
-
+        <div class="chat-profile">
+            <div class="profile-icon">🌱</div>
+            <div class="profile-info">
                 <strong>PlantCare Assistant</strong>
-
-                <span class="topbar-subtitle">
-                    Agriculture · Plant Care
-                </span>
-
+                <span class="topbar-subtitle">🟢 Online · Agriculture</span>
             </div>
+        </div>
 
             <button class="clear-btn" id="clearChatBtn">
                 Clear Chat
@@ -129,6 +127,18 @@
             <!-- MESSAGES -->
             <div class="messages" id="messages"></div>
 
+            <!-- THINKING INDICATOR -->
+            <div class="thinking-indicator" id="thinkingIndicator" hidden>
+                <div class="thinking-icon">🌱</div>
+                <div class="thinking-bubble">
+                    <span>Thinking</span>
+                    <div class="thinking-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
         </section>
 
 
@@ -152,10 +162,13 @@
 
             </form>
 
-            <p class="disclaimer">
-                Plant-care guidance may vary by plant species
-                and growing conditions.
-            </p>
+            <div class="composer-hints">
+                <span>↵ Enter to send · Shift + Enter for new line</span>
+                <span class="disclaimer">
+                    Plant-care guidance may vary by plant species
+                    and growing conditions.
+                </span>
+            </div>
 
         </footer>
 
