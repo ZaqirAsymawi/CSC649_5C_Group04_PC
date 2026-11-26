@@ -16,7 +16,7 @@ OLLAMA_URL = "http://localhost:11434"
 CHAT_MODEL = "qwen3:4b-instruct"
 EMBED_MODEL = "nomic-embed-text"
 
-DOCS_FILE = Path(__file__).parent / "docs" / "plant_care.txt"
+DOCS_FILE = Path(__file__).parent / "docs" / "PC.csv"
 
 TOP_K = 4
 
@@ -482,7 +482,13 @@ information and relevant conversation context.
         {
             "model": CHAT_MODEL,
             "messages": messages,
-            "stream": False
+            "stream": False,
+            "keep_alive": "30m",
+            "options": {
+                "num_thread": 16,
+                "num_predict": 250,
+                "num_ctx": 2048
+            }
         }
     )
 
