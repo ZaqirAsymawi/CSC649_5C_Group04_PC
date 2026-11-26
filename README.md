@@ -4,7 +4,7 @@ An AI assistant that answers practical plant care questions, from covering water
 ## Team
 | Name | GitHub username | Role |
 |------|-----------------|------|
-|Burhanudin Bin Saini|burhan-saini|project leader|
+|Burhanudin Bin Saini|burhan-saini|Project Leader|
 |Ahmad Irfan Bin Amir Affendy|Ashwalt-nanon|Domain specialist|
 |Muhammad Zaqir Asymawi Bin Shamsul|ZaqirAsymawi|Frontend Developer|
 |Gerald Boon Jun Hong|Hmokhmok|Model Integrator|
