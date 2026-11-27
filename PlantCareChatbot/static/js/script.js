@@ -1,4 +1,3 @@
-
 // ==========================================
 // 1. GET HTML ELEMENTS
 // ==========================================
@@ -23,10 +22,7 @@ const STORAGE_KEY = "plantCareConversations_v1";
 
 function loadConversations() {
     try {
-        const saved = JSON.parse(
-            localStorage.getItem(STORAGE_KEY) || "[]"
-        );
-
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
         return Array.isArray(saved) ? saved : [];
     } catch {
         return [];
@@ -37,10 +33,7 @@ let conversations = loadConversations();
 let activeId = null;
 
 function saveConversations() {
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(conversations)
-    );
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations));
 }
 
 function createConversation() {
@@ -52,16 +45,12 @@ function createConversation() {
 
     conversations.unshift(conversation);
     activeId = conversation.id;
-
     saveConversations();
-
     return conversation;
 }
 
 function activeConversation() {
-    return conversations.find(
-        item => item.id === activeId
-    );
+    return conversations.find(item => item.id === activeId);
 }
 
 
@@ -73,7 +62,6 @@ function formatTimestamp(timestamp) {
     if (!timestamp) return "";
 
     const date = new Date(timestamp);
-
     if (Number.isNaN(date.getTime())) return "";
 
     return date.toLocaleTimeString([], {
@@ -93,28 +81,17 @@ function renderHistory() {
     conversations.forEach(conversation => {
         const button = document.createElement("button");
 
-        button.className =
-            "history-item" +
-            (
-                conversation.id === activeId
-                    ? " active"
-                    : ""
-            );
+        button.className = "history-item" +
+            (conversation.id === activeId ? " active" : "");
 
-        button.textContent =
-            conversation.title || "New conversation";
-
+        button.textContent = conversation.title || "New conversation";
         button.title = button.textContent;
 
         button.addEventListener("click", () => {
             activeId = conversation.id;
-
             renderChat();
             renderHistory();
-
-            document
-                .getElementById("sidebar")
-                .classList.remove("open");
+            document.getElementById("sidebar").classList.remove("open");
         });
 
         historyList.appendChild(button);
@@ -140,58 +117,46 @@ function scrollToBottom() {
 // 6. DISPLAY CHAT MESSAGES
 // ==========================================
 
-function addMessage(
-    role,
-    content,
-    sources = [],
-    timestamp = null
-) {
+function addMessage(role, content, sources = [], timestamp = null) {
     const row = document.createElement("div");
-
     row.className = `message ${role}`;
 
     const avatar = document.createElement("div");
-
     avatar.className = "avatar";
-    avatar.textContent =
-        role === "user" ? "🙂" : "🌱";
+    avatar.textContent = role === "user" ? "🙂" : "🌱";
 
+    // Bubble and timestamp share a wrapper, but timestamp is outside bubble.
     const contentWrap = document.createElement("div");
+    contentWrap.className = "message-content";
 
-    contentWrap.className = "bubble";
-    contentWrap.textContent = content;
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = content;
 
     // Display retrieved source categories.
     if (role === "bot" && sources.length > 0) {
         const note = document.createElement("div");
-
         note.className = "source-note";
 
         const categories = [
-            ...new Set(
-                sources.map(source => source.category)
-            )
+            ...new Set(sources.map(source => source.category).filter(Boolean))
         ];
 
-        note.textContent =
-            "Related topics: " + categories.join(", ");
-
-        contentWrap.appendChild(note);
+        if (categories.length > 0) {
+            note.textContent = "Related topics: " + categories.join(", ");
+            bubble.appendChild(note);
+        }
     }
 
-    // Message timestamp.
     const time = document.createElement("span");
-
     time.className = "message-time";
     time.textContent = formatTimestamp(timestamp);
 
-    if (time.textContent) {
-        contentWrap.appendChild(time);
-    }
+    contentWrap.appendChild(bubble);
+    if (time.textContent) contentWrap.appendChild(time);
 
     row.appendChild(avatar);
     row.appendChild(contentWrap);
-
     messagesEl.appendChild(row);
 
     scrollToBottom();
@@ -204,15 +169,10 @@ function addMessage(
 
 function renderChat() {
     const conversation = activeConversation();
-
     messagesEl.innerHTML = "";
 
-    const hasMessages =
-        conversation &&
-        conversation.messages.length > 0;
-
-    welcomeEl.style.display =
-        hasMessages ? "none" : "block";
+    const hasMessages = conversation && conversation.messages.length > 0;
+    welcomeEl.style.display = hasMessages ? "none" : "block";
 
     if (conversation) {
         conversation.messages.forEach(message => {
@@ -225,6 +185,7 @@ function renderChat() {
         });
     }
 
+    if (thinkingIndicator) thinkingIndicator.hidden = true;
     scrollToBottom();
 }
 
@@ -236,17 +197,13 @@ function renderChat() {
 function setLoading(loading) {
     sendBtn.disabled = loading;
     input.disabled = loading;
-
-    sendBtn.textContent =
-        loading ? "…" : "➤";
+    sendBtn.textContent = loading ? "…" : "➤";
 
     if (thinkingIndicator) {
         thinkingIndicator.hidden = !loading;
     }
 
-    if (loading) {
-        scrollToBottom();
-    }
+    if (loading) scrollToBottom();
 }
 
 
@@ -257,9 +214,7 @@ function setLoading(loading) {
 async function sendMessage(text) {
     const conversation = activeConversation();
 
-    if (!conversation || !text.trim()) {
-        return;
-    }
+    if (!conversation || !text.trim()) return;
 
     const userMessage = {
         role: "user",
@@ -269,34 +224,21 @@ async function sendMessage(text) {
 
     conversation.messages.push(userMessage);
 
-    // Use the first user message as the chat title.
     if (conversation.title === "New conversation") {
-        conversation.title =
-            text.trim().slice(0, 34);
+        conversation.title = text.trim().slice(0, 34);
     }
 
     welcomeEl.style.display = "none";
 
-    addMessage(
-        "user",
-        userMessage.content,
-        [],
-        userMessage.timestamp
-    );
-
+    addMessage("user", userMessage.content, [], userMessage.timestamp);
     renderHistory();
     saveConversations();
 
-    // Send previous messages as conversation context.
     const history = conversation.messages
         .slice(0, -1)
         .slice(-6)
         .map(message => ({
-            role:
-                message.role === "bot"
-                    ? "assistant"
-                    : "user",
-
+            role: message.role === "bot" ? "assistant" : "user",
             content: message.content
         }));
 
@@ -305,11 +247,7 @@ async function sendMessage(text) {
     try {
         const response = await fetch("/api/chat", {
             method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
                 message: text.trim(),
                 history: history
@@ -319,9 +257,7 @@ async function sendMessage(text) {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(
-                data.error || "Unable to get a response."
-            );
+            throw new Error(data.error || "Unable to get a response.");
         }
 
         const botMessage = {
@@ -332,7 +268,6 @@ async function sendMessage(text) {
         };
 
         conversation.messages.push(botMessage);
-
         addMessage(
             "bot",
             botMessage.content,
@@ -343,25 +278,15 @@ async function sendMessage(text) {
         saveConversations();
 
     } catch (error) {
-        const errorText =
-            "Connection issue: " + error.message;
-
         const errorMessage = {
             role: "bot",
-            content: errorText,
+            content: "Connection issue: " + error.message,
             sources: [],
             timestamp: new Date().toISOString()
         };
 
         conversation.messages.push(errorMessage);
-
-        addMessage(
-            "bot",
-            errorMessage.content,
-            [],
-            errorMessage.timestamp
-        );
-
+        addMessage("bot", errorMessage.content, [], errorMessage.timestamp);
         saveConversations();
 
     } finally {
@@ -380,14 +305,10 @@ form.addEventListener("submit", event => {
     event.preventDefault();
 
     const text = input.value.trim();
-
-    if (!text || sendBtn.disabled) {
-        return;
-    }
+    if (!text || sendBtn.disabled) return;
 
     input.value = "";
     input.style.height = "auto";
-
     sendMessage(text);
 });
 
@@ -414,9 +335,7 @@ input.addEventListener("keydown", event => {
 
 input.addEventListener("input", () => {
     input.style.height = "auto";
-
-    input.style.height =
-        Math.min(input.scrollHeight, 120) + "px";
+    input.style.height = Math.min(input.scrollHeight, 120) + "px";
 });
 
 
@@ -426,9 +345,7 @@ input.addEventListener("input", () => {
 
 document.querySelectorAll(".suggestion").forEach(button => {
     button.addEventListener("click", () => {
-        if (!sendBtn.disabled) {
-            sendMessage(button.textContent);
-        }
+        if (!sendBtn.disabled) sendMessage(button.textContent);
     });
 });
 
@@ -437,56 +354,42 @@ document.querySelectorAll(".suggestion").forEach(button => {
 // 14. CREATE NEW CHAT
 // ==========================================
 
-document
-    .getElementById("newChatBtn")
-    .addEventListener("click", () => {
-        if (sendBtn.disabled) return;
+document.getElementById("newChatBtn").addEventListener("click", () => {
+    if (sendBtn.disabled) return;
 
-        createConversation();
-
-        renderChat();
-        renderHistory();
-
-        input.focus();
-    });
+    createConversation();
+    renderChat();
+    renderHistory();
+    input.focus();
+});
 
 
 // ==========================================
 // 15. CLEAR CURRENT CHAT
 // ==========================================
 
-document
-    .getElementById("clearChatBtn")
-    .addEventListener("click", () => {
-        if (sendBtn.disabled) return;
+document.getElementById("clearChatBtn").addEventListener("click", () => {
+    if (sendBtn.disabled) return;
 
-        const conversation = activeConversation();
+    const conversation = activeConversation();
+    if (!conversation) return;
 
-        if (!conversation) {
-            return;
-        }
+    conversation.messages = [];
+    conversation.title = "New conversation";
 
-        conversation.messages = [];
-        conversation.title = "New conversation";
-
-        saveConversations();
-
-        renderChat();
-        renderHistory();
-    });
+    saveConversations();
+    renderChat();
+    renderHistory();
+});
 
 
 // ==========================================
 // 16. MOBILE SIDEBAR
 // ==========================================
 
-document
-    .getElementById("mobileMenuBtn")
-    .addEventListener("click", () => {
-        document
-            .getElementById("sidebar")
-            .classList.toggle("open");
-    });
+document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+});
 
 
 // ==========================================
@@ -503,15 +406,11 @@ async function checkStatus() {
 
         if (data.ready) {
             dot.className = "status-dot online";
-
-            label.textContent =
-                `Online · ${data.record_count} records`;
+            label.textContent = `Online · ${data.record_count} records`;
         } else {
             dot.className = "status-dot offline";
-            label.textContent =
-                "Knowledge base unavailable";
+            label.textContent = "Knowledge base unavailable";
         }
-
     } catch {
         dot.className = "status-dot offline";
         label.textContent = "Server unavailable";
