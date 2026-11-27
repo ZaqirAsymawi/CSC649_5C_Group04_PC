@@ -1,13 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PlantCare Assistant</title>
 
     <link rel="stylesheet"
@@ -22,116 +18,72 @@
     <aside class="sidebar" id="sidebar">
 
         <div class="brand">
-
             <div class="brand-icon">🌱</div>
-
             <div>
                 <h1>PlantCare</h1>
                 <p>Your plant-care assistant</p>
             </div>
-
         </div>
 
-        <button class="new-chat-btn" id="newChatBtn">
-            ＋ New Chat
-        </button>
+        <button class="new-chat-btn" id="newChatBtn">＋ New Chat</button>
 
-        <div class="history-heading">
-            RECENT CHATS
-        </div>
-
+        <div class="history-heading">RECENT CHATS</div>
         <div class="history-list" id="historyList"></div>
 
         <div class="sidebar-bottom">
-
             <div class="status-line">
-
                 <span class="status-dot" id="statusDot"></span>
-
-                <span id="statusText">
-                    Checking connection...
-                </span>
-
+                <span id="statusText">Checking connection...</span>
             </div>
-
             <p>Plant care knowledge assistant</p>
-
         </div>
 
     </aside>
 
-
     <!-- MAIN CHAT -->
     <main class="main-panel">
 
-        <!-- TOP BAR -->
         <header class="topbar">
 
             <button class="mobile-menu"
                     id="mobileMenuBtn"
-                    aria-label="Toggle menu">
-                ☰
-            </button>
+                    aria-label="Toggle menu">☰</button>
 
-        <div class="chat-profile">
-            <div class="profile-icon">🌱</div>
-            <div class="profile-info">
-                <strong>PlantCare Assistant</strong>
-                <span class="topbar-subtitle">🟢 Online · Agriculture</span>
+            <div class="chat-profile">
+                <div class="profile-icon">🌱</div>
+                <div class="profile-info">
+                    <strong>PlantCare Assistant</strong>
+                    <span class="topbar-subtitle">🟢 Online · Agriculture</span>
+                </div>
             </div>
-        </div>
 
-            <button class="clear-btn" id="clearChatBtn">
-                Clear Chat
-            </button>
+            <button class="clear-btn" id="clearChatBtn">Clear Chat</button>
 
         </header>
 
-
-        <!-- CHAT AREA -->
         <section class="chat-area" id="chatArea">
 
-            <!-- WELCOME SCREEN -->
             <div class="welcome" id="welcome">
-
                 <div class="welcome-icon">🪴</div>
-
-                <h2>
-                    How can I help your plants today?
-                </h2>
-
+                <h2>How can I help your plants today?</h2>
                 <p>
                     Ask me about watering, sunlight,
                     soil, fertilizers, or common plant problems.
                 </p>
 
                 <div class="suggestions">
-
-                    <button class="suggestion">
-                        Why are my plant leaves turning yellow?
-                    </button>
-
-                    <button class="suggestion">
-                        How often should I water my plant?
-                    </button>
-
-                    <button class="suggestion">
-                        What soil is suitable for plants?
-                    </button>
-
+                    <button class="suggestion">Why are my plant leaves turning yellow?</button>
+                    <button class="suggestion">How often should I water my plant?</button>
+                    <button class="suggestion">What soil is suitable for plants?</button>
                 </div>
-
             </div>
 
-
-            <!-- MESSAGES -->
             <div class="messages" id="messages"></div>
 
-            <!-- THINKING INDICATOR -->
             <div class="thinking-indicator" id="thinkingIndicator" hidden>
                 <div class="thinking-icon">🌱</div>
                 <div class="thinking-bubble">
-                    <span>Thinking</span>
+                    <span>PlantCare is typing</span>
                     <div class="thinking-dots">
                         <span></span>
                         <span></span>
@@ -139,43 +91,30 @@
                     </div>
                 </div>
             </div>
+
         </section>
 
-
-        <!-- MESSAGE INPUT -->
         <footer class="composer-wrap">
-
             <form class="composer" id="chatForm">
-
                 <textarea
                     id="messageInput"
                     rows="1"
                     maxlength="2000"
-                    placeholder="Ask something about plant care...">
-                </textarea>
+                    placeholder="Ask something about plant care..."></textarea>
 
-                <button type="submit"
-                        id="sendBtn"
-                        aria-label="Send message">
-                    ➤
-                </button>
-
+                <button type="submit" id="sendBtn" aria-label="Send message">➤</button>
             </form>
 
             <div class="composer-hints">
-                <span>↵ Enter to send · Shift + Enter for new line</span>
                 <span class="disclaimer">
                     Plant-care guidance may vary by plant species
                     and growing conditions.
                 </span>
             </div>
-
         </footer>
 
     </main>
-
 </div>
-
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
