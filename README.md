@@ -24,7 +24,7 @@ Dataset -> model/API -> retrieval -> user interface
 [Which model or API, why, and the main parameters]  
 AI Model = qwen3:4b-instruct 
 Embedding model = nomic-embed-text  
-Reason = Chosen AI model can follow instruction accurately and use low resource  
+Reason = Chosen AI model can follow instruction accurately 
 
 ## How to run
 [Install packages, set up .env, start the app]
