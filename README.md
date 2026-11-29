@@ -21,19 +21,39 @@ Data source
 Dataset -> model/API -> retrieval -> user interface
  
 ## Model
-[Which model or API, why, and the main parameters]  
 AI Model = qwen3:4b-instruct 
 Embedding model = nomic-embed-text  
 Reason = Chosen AI model can follow instruction accurately 
 
 ## How to run
-[Install packages, set up .env, start the app]
+1. Clone the Repository
+= git clone YOUR_GITHUB_REPOSITORY_URL
+= cd PlantCareChatbot
+
+2. Install Python Dependencies (see at PlantCareChatbot/requirement.txt)
+= python -m pip install Flask requests numpy
+
+3. Download Required Ollama Models
+= ollama pull qwen3:4b-instruct
+= ollama pull nomic-embed-text
+ Use the exact model tags supported by your Ollama installation.
+
+4. Start Ollama, Make sure Ollama is running locally.
+
+5. Run the Flask Application (open at visual studio code)
+= python app.py
+
+6. Open the Chatbot
+Open your browser and navigate to link given in terminal
  
 ## Demo
-[Link to the video, and screenshots]
+[click here.](will update later)
  
 ## Limitations
-[What the chatbot cannot do, and where it makes mistakes]
+1. Deployment and Operational Challenge
+-> Ollama Model & APIs are bounded by user’s own system parameters and hardware memory (VRAM/RAM)
+3. Hallucinations and Confident Errors Limitations
+->Language models predict plausible text rather than verifying truth. Without strict grounding in verified sources, a bot can invent policies, prices, or citations and state them convincingly
  
 ## GenAI use
-[Which tools you used, and for what]
+1. ChatGPT, doing frame of coding for using Ollama
