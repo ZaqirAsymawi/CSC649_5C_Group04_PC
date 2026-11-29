@@ -26,21 +26,22 @@ Embedding model = nomic-embed-text
 Reason = Chosen AI model can follow instruction accurately 
 
 ## How to run
-1. Clone the Repository
-= git clone YOUR_GITHUB_REPOSITORY_URL
+1. Clone the Repository  
+= git clone YOUR_GITHUB_REPOSITORY_URL  
 = cd PlantCareChatbot
 
-2. Install Python Dependencies (see at PlantCareChatbot/requirement.txt)
+2. Install Python Dependencies (see at PlantCareChatbot/requirement.txt)  
 = python -m pip install Flask requests numpy
 
-3. Download Required Ollama Models
-= ollama pull qwen3:4b-instruct
-= ollama pull nomic-embed-text
- Use the exact model tags supported by your Ollama installation.
+3. Download Required Ollama Models  
+= ollama pull qwen3:4b-instruct  
+= ollama pull nomic-embed-text  
+
+Use the exact model tags supported by your Ollama installation.
 
 4. Start Ollama, Make sure Ollama is running locally.
 
-5. Run the Flask Application (open at visual studio code)
+5. Run the Flask Application (open at visual studio code)  
 = python app.py
 
 6. Open the Chatbot
