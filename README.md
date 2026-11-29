@@ -48,7 +48,8 @@ Use the exact model tags supported by your Ollama installation.
 Open your browser and navigate to link given in terminal
  
 ## Demo
-[click here.](will update later)
+[click here to see video demo](https://drive.google.com/drive/folders/1DZo2y6It5-ttgz84WPQGHRZB2FI_sBJV)  
+[MUST use google MOE account to view all video recording.]
  
 ## Limitations
 1. Deployment and Operational Challenge
