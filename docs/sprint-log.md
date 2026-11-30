@@ -22,4 +22,4 @@ A fully functional chatbot system cater to agriculture [One sentence: what do yo
 ### Retrospective
 - What went well: Chatbot System
 - What was difficult: Handling documentation of the development project, fulfilling the criteria discussed for the project skeleton and drafting, and limitation on token
-- What I will change next time: No changes for now
+- What I will change next time: Better responsiveness and running time for the chatbot
